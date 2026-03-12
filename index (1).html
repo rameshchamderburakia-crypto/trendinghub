@@ -1,0 +1,2358 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TrendingHub — Viral News, Entertainment & More</title>
+  <meta name="description" content="India's biggest viral content hub. Bollywood, Cricket, Tech, and trending news — all in one place."/>
+  <!-- Google AdSense Verification -->
+  <meta name="google-adsense-account" content="ca-pub-7784234472789906">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7784234472789906" crossorigin="anonymous"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans:wght@300;400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0f0f0f;
+      --surface: #1a1a1a;
+      --surface2: #242424;
+      --border: #2e2e2e;
+      --text: #f0f0f0;
+      --muted: #888;
+      --accent: #ff3d3d;
+      --accent2: #ff9900;
+      --green: #00c853;
+      --font-head: 'Bebas Neue', sans-serif;
+      --font-body: 'Noto Sans', 'Noto Sans Devanagari', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* ── TICKER ── */
+    .ticker {
+      background: var(--accent);
+      display: flex;
+      overflow: hidden;
+      font-size: .75rem;
+      font-weight: 700;
+    }
+    .ticker-tag {
+      background: #000;
+      padding: 7px 14px;
+      white-space: nowrap;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    .ticker-scroll { overflow: hidden; flex: 1; }
+    .ticker-inner {
+      display: inline-flex;
+      white-space: nowrap;
+      animation: scroll 28s linear infinite;
+      padding: 7px 0;
+      color: #fff;
+    }
+    .ticker-inner span { padding: 0 2rem; border-right: 1px solid rgba(255,255,255,.3); }
+    @keyframes scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* ── HEADER ── */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; z-index: 200;
+      animation: fadeDown .5s ease both;
+    }
+    @keyframes fadeDown { from { opacity:0; transform:translateY(-15px); } to { opacity:1; transform:translateY(0); } }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      height: 60px;
+    }
+
+    .logo {
+      font-family: var(--font-head);
+      font-size: 2rem;
+      letter-spacing: 2px;
+      color: #fff;
+    }
+    .logo span { color: var(--accent); }
+
+    nav { display: flex; gap: .2rem; }
+    nav a {
+      padding: 6px 12px;
+      font-size: .78rem;
+      font-weight: 600;
+      letter-spacing: .04em;
+      border-radius: 4px;
+      color: var(--muted);
+      transition: all .2s;
+      text-transform: uppercase;
+    }
+    nav a:hover, nav a.active { color: #fff; background: var(--surface2); }
+
+    .search-btn {
+      background: var(--accent);
+      border: none;
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: .8rem;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: .06em;
+      transition: background .2s;
+      position: relative;
+      z-index: 10;
+    }
+    .search-btn:hover { background: #e02020; }
+
+    /* ── SEARCH MODAL ── */
+    .search-modal {
+      display: none;
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,.85);
+      z-index: 999;
+      align-items: flex-start;
+      justify-content: center;
+      padding-top: 80px;
+    }
+    .search-modal.open { display: flex; }
+    .search-box {
+      background: var(--surface);
+      border-radius: 14px;
+      width: 90%;
+      max-width: 620px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0,0,0,.8);
+      animation: popIn .2s ease;
+    }
+    @keyframes popIn { from { opacity:0; transform:scale(.95) translateY(-10px); } to { opacity:1; transform:scale(1) translateY(0); } }
+    .search-input-wrap {
+      display: flex;
+      align-items: center;
+      padding: 1rem 1.2rem;
+      border-bottom: 1px solid var(--border);
+      gap: .8rem;
+    }
+    .search-input-wrap span { font-size: 1.2rem; }
+    .search-input-wrap input {
+      flex: 1;
+      background: none;
+      border: none;
+      outline: none;
+      color: #fff;
+      font-size: 1.1rem;
+      font-family: var(--font-body);
+    }
+    .search-input-wrap input::placeholder { color: var(--muted); }
+    .search-close {
+      background: var(--surface2);
+      border: none;
+      color: var(--muted);
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .search-results { padding: .8rem; max-height: 400px; overflow-y: auto; }
+    .search-result-item {
+      padding: .8rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      transition: background .15s;
+    }
+    .search-result-item:hover { background: var(--surface2); }
+    .search-result-item .s-badge {
+      font-size: .6rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      background: var(--accent);
+      color: #fff;
+      padding: 2px 7px;
+      border-radius: 3px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .search-result-item h4 { font-size: .88rem; font-weight: 600; }
+    .search-no-result { text-align: center; padding: 2rem; color: var(--muted); font-size: .9rem; }
+
+    /* ── OWNER STRIP ── */
+    .owner-strip {
+      background: linear-gradient(135deg, #1a1a1a 0%, #242424 100%);
+      border-top: 1px solid var(--border);
+      border-bottom: 3px solid var(--accent);
+      padding: .6rem 1.5rem;
+    }
+    .owner-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .owner-info {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .owner-photo {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--accent);
+      flex-shrink: 0;
+    }
+    .owner-photo-placeholder {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid var(--accent);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; font-weight: 700; color: #fff;
+      flex-shrink: 0;
+    }
+    .owner-label {
+      font-size: .65rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      font-weight: 600;
+    }
+    .owner-name {
+      font-family: var(--font-head);
+      font-size: 1.4rem;
+      letter-spacing: 2px;
+      color: #fff;
+      line-height: 1.1;
+    }
+    .owner-name span { color: var(--accent); }
+    .owner-tagline {
+      font-size: .72rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    /* ── LAYOUT ── */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+
+    /* ── AD PLACEHOLDER ── */
+    .ad-banner {
+      background: var(--surface2);
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      text-align: center;
+      padding: 18px;
+      color: var(--muted);
+      font-size: .75rem;
+      letter-spacing: .06em;
+      margin: 1.5rem 0;
+    }
+    .ad-banner strong { display: block; font-size: 1rem; color: var(--border); margin-bottom: 4px; }
+
+    /* ── HERO ── */
+    .hero-section {
+      padding: 2rem 0 1rem;
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 1.5rem;
+      animation: fadeUp .6s .2s ease both;
+    }
+    @keyframes fadeUp { from { opacity:0; transform:translateY(25px); } to { opacity:1; transform:translateY(0); } }
+
+    .hero-card {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      display: block;
+    }
+    .hero-card img {
+      width: 100%; aspect-ratio: 16/9;
+      object-fit: cover;
+      display: block;
+      transition: transform .4s;
+    }
+    .hero-card:hover img { transform: scale(1.03); }
+    .hero-card .overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,.9) 0%, rgba(0,0,0,.3) 50%, transparent 100%);
+    }
+    .hero-card .hero-content {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      padding: 2rem 1.5rem 1.5rem;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      font-size: .65rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 3px;
+      margin-bottom: .6rem;
+    }
+    .badge.green { background: var(--green); }
+    .badge.orange { background: var(--accent2); }
+    .badge.blue { background: #2979ff; }
+
+    .hero-card h1 {
+      font-size: clamp(1.3rem, 2.5vw, 1.9rem);
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: .5rem;
+      text-shadow: 0 2px 8px rgba(0,0,0,.5);
+    }
+    .hero-card .meta { font-size: .75rem; color: rgba(255,255,255,.6); }
+
+    /* Sidebar stories */
+    .sidebar-stories { display: flex; flex-direction: column; gap: 1px; }
+    .story-item {
+      background: var(--surface);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      gap: 0;
+      cursor: pointer;
+      transition: background .2s;
+      margin-bottom: 1px;
+    }
+    .story-item:hover { background: var(--surface2); }
+    .story-img {
+      width: 110px;
+      flex-shrink: 0;
+      object-fit: cover;
+      aspect-ratio: 4/3;
+    }
+    .story-body { padding: .8rem 1rem; display: flex; flex-direction: column; justify-content: center; gap: .3rem; }
+    .story-body h3 { font-size: .88rem; font-weight: 600; line-height: 1.35; }
+    .story-body .meta { font-size: .7rem; color: var(--muted); }
+    .story-item:hover .story-body h3 { color: var(--accent); }
+
+    /* ── SECTIONS ── */
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 2.5rem 0 1.2rem;
+    }
+    .section-header h2 {
+      font-family: var(--font-head);
+      font-size: 1.6rem;
+      letter-spacing: 2px;
+      color: #fff;
+    }
+    .section-header .line { flex: 1; height: 1px; background: var(--border); }
+    .section-header .see-all {
+      font-size: .72rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+
+    /* ── CARDS GRID ── */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.2rem;
+      animation: fadeUp .6s .3s ease both;
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform .25s, box-shadow .25s;
+      border: 1px solid var(--border);
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 30px rgba(0,0,0,.5);
+    }
+    .card-thumb {
+      position: relative;
+      overflow: hidden;
+    }
+    .card-thumb img {
+      width: 100%;
+      aspect-ratio: 16/9;
+      object-fit: cover;
+      display: block;
+      transition: transform .4s;
+    }
+    .card:hover .card-thumb img { transform: scale(1.05); }
+    .card-thumb .views-badge {
+      position: absolute;
+      bottom: 8px; right: 8px;
+      background: rgba(0,0,0,.8);
+      color: #fff;
+      font-size: .65rem;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 4px;
+    }
+    .card-body { padding: 1rem; }
+    .card-body h3 {
+      font-size: .92rem;
+      font-weight: 700;
+      line-height: 1.4;
+      margin-bottom: .5rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .card:hover .card-body h3 { color: var(--accent); }
+    .card-body p {
+      font-size: .78rem;
+      color: var(--muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin-bottom: .7rem;
+      font-weight: 300;
+    }
+    .card-meta { display: flex; justify-content: space-between; font-size: .7rem; color: var(--muted); }
+
+    /* ── ARTICLE PAGE (hidden by default) ── */
+    .article-overlay {
+      display: none;
+      position: fixed; inset: 0;
+      background: var(--bg);
+      z-index: 500;
+      overflow-y: auto;
+      animation: fadeIn .3s ease;
+    }
+    @keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+    .article-overlay.open { display: block; }
+
+    .article-inner { max-width: 780px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+    .article-back {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      color: var(--muted);
+      font-size: .82rem;
+      margin-bottom: 1.5rem;
+      cursor: pointer;
+      transition: color .2s;
+    }
+    .article-back:hover { color: #fff; }
+
+    .article-inner h1 {
+      font-size: clamp(1.5rem, 3vw, 2.4rem);
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 1rem;
+    }
+    .article-meta {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      font-size: .78rem;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .article-img {
+      width: 100%;
+      border-radius: 10px;
+      aspect-ratio: 16/9;
+      object-fit: cover;
+      margin-bottom: 1.5rem;
+    }
+    .article-body { font-size: 1rem; line-height: 1.85; color: #ccc; }
+    .article-body p { margin-bottom: 1.2rem; }
+    .article-body h2 { color: #fff; font-size: 1.3rem; margin: 1.8rem 0 .8rem; }
+
+    /* in-article ad */
+    .in-article-ad {
+      background: var(--surface2);
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      text-align: center;
+      padding: 28px;
+      color: var(--muted);
+      font-size: .75rem;
+      margin: 2rem 0;
+    }
+
+    /* ── SIDEBAR AD ── */
+    .two-col { display: grid; grid-template-columns: 1fr 300px; gap: 2rem; align-items: start; }
+    .sticky-ad { position: sticky; top: 80px; }
+    .side-ad {
+      background: var(--surface2);
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: .72rem;
+      margin-bottom: 1.5rem;
+    }
+    .side-ad strong { display: block; font-size: .9rem; color: var(--border); margin-bottom: 4px; }
+
+    /* ── POPULAR LIST ── */
+    .popular-list { display: flex; flex-direction: column; gap: .8rem; }
+    .popular-item {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      background: var(--surface);
+      border-radius: 8px;
+      padding: .8rem;
+      cursor: pointer;
+      transition: background .2s;
+    }
+    .popular-item:hover { background: var(--surface2); }
+    .pop-num {
+      font-family: var(--font-head);
+      font-size: 2rem;
+      color: var(--border);
+      width: 36px;
+      flex-shrink: 0;
+      text-align: center;
+    }
+    .popular-item h4 { font-size: .85rem; font-weight: 600; line-height: 1.35; }
+    .popular-item:hover h4 { color: var(--accent); }
+    .popular-item .meta { font-size: .7rem; color: var(--muted); margin-top: 2px; }
+
+    /* ── OWNER SECTION ── */
+    .owner-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.5rem 2rem;
+      margin: 3rem 0;
+      display: flex;
+      align-items: center;
+      gap: 2.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .owner-section::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+    }
+    .owner-photo-wrap {
+      flex-shrink: 0;
+      position: relative;
+    }
+    .owner-photo {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--accent);
+      display: block;
+    }
+    .owner-photo-placeholder {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: var(--surface2);
+      border: 3px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2rem;
+    }
+    .owner-verified {
+      position: absolute;
+      bottom: 2px; right: 2px;
+      background: var(--accent);
+      border-radius: 50%;
+      width: 22px; height: 22px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: .7rem;
+    }
+    .owner-info { flex: 1; }
+    .owner-tag {
+      font-size: .65rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: .4rem;
+    }
+    .owner-name {
+      font-family: var(--font-head);
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      letter-spacing: 3px;
+      color: #fff;
+      line-height: 1;
+      margin-bottom: .5rem;
+    }
+    .owner-name span { color: var(--accent); }
+    .owner-desc {
+      font-size: .85rem;
+      color: var(--muted);
+      font-weight: 300;
+      max-width: 500px;
+      line-height: 1.6;
+    }
+    .owner-socials {
+      display: flex;
+      gap: .8rem;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+    .owner-social-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: .75rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      background: var(--surface2);
+      transition: all .2s;
+    }
+    .owner-social-btn:hover { border-color: var(--accent); color: var(--accent); }
+    @media (max-width: 600px) {
+      .owner-section { flex-direction: column; text-align: center; gap: 1.2rem; }
+      .owner-socials { justify-content: center; }
+      .owner-photo-wrap { margin: 0 auto; }
+    }
+
+    /* ── BOOM VIDEO PAGE ── */
+    .boom-overlay {
+      display: none;
+      position: fixed; inset: 0;
+      background: #000;
+      z-index: 600;
+      overflow-y: auto;
+      animation: fadeIn .3s ease;
+    }
+    .boom-overlay.open { display: block; }
+
+    .boom-header {
+      background: linear-gradient(135deg, #0f0f0f 0%, #1a0000 100%);
+      border-bottom: 2px solid var(--accent);
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky; top: 0; z-index: 10;
+    }
+    .boom-logo {
+      font-family: var(--font-head);
+      font-size: 2rem;
+      letter-spacing: 4px;
+      color: #fff;
+    }
+    .boom-logo span { color: var(--accent); }
+    .boom-close {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      color: #fff;
+      padding: 8px 18px;
+      border-radius: 6px;
+      font-size: .82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background .2s;
+    }
+    .boom-close:hover { background: var(--accent); border-color: var(--accent); }
+
+    .boom-inner { max-width: 1100px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+
+    .boom-hero {
+      text-align: center;
+      margin-bottom: 2.5rem;
+      padding: 2rem 0 1rem;
+    }
+    .boom-hero h1 {
+      font-family: var(--font-head);
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      letter-spacing: 6px;
+      color: #fff;
+      margin-bottom: .5rem;
+    }
+    .boom-hero h1 span { color: var(--accent); }
+    .boom-hero p { font-size: .9rem; color: var(--muted); letter-spacing: .06em; }
+
+    /* Video Grid */
+    .boom-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+    .boom-card {
+      background: var(--surface);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: transform .25s, box-shadow .25s, border-color .25s;
+    }
+    .boom-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 16px 40px rgba(255,61,61,.2);
+      border-color: var(--accent);
+    }
+    .boom-thumb {
+      position: relative;
+      aspect-ratio: 16/9;
+      background: #111;
+      overflow: hidden;
+    }
+    .boom-thumb img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform .4s;
+    }
+    .boom-card:hover .boom-thumb img { transform: scale(1.06); }
+    .boom-play-btn {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(0,0,0,.4);
+      transition: background .2s;
+    }
+    .boom-card:hover .boom-play-btn { background: rgba(0,0,0,.2); }
+    .boom-play-icon {
+      width: 56px; height: 56px;
+      background: var(--accent);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem;
+      box-shadow: 0 0 0 0 rgba(255,61,61,.4);
+      animation: pulse 2s infinite;
+      transition: transform .2s;
+    }
+    .boom-card:hover .boom-play-icon { transform: scale(1.12); }
+    @keyframes pulse {
+      0%   { box-shadow: 0 0 0 0 rgba(255,61,61,.5); }
+      70%  { box-shadow: 0 0 0 14px rgba(255,61,61,0); }
+      100% { box-shadow: 0 0 0 0 rgba(255,61,61,0); }
+    }
+    .boom-duration {
+      position: absolute; bottom: 8px; right: 8px;
+      background: rgba(0,0,0,.85);
+      color: #fff; font-size: .68rem; font-weight: 700;
+      padding: 3px 7px; border-radius: 4px;
+    }
+    .boom-card-body { padding: 1rem 1.1rem 1.2rem; }
+    .boom-cat {
+      font-size: .62rem; font-weight: 700;
+      letter-spacing: .1em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: .4rem;
+    }
+    .boom-card-body h3 {
+      font-size: .95rem; font-weight: 700;
+      line-height: 1.4; margin-bottom: .5rem;
+    }
+    .boom-card:hover .boom-card-body h3 { color: var(--accent); }
+    .boom-card-meta { font-size: .72rem; color: var(--muted); display: flex; gap: 1rem; }
+
+    /* Video Player Modal */
+    .boom-player-modal {
+      display: none;
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,.95);
+      z-index: 700;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .boom-player-modal.open { display: flex; }
+    .boom-player-box {
+      background: #0a0a0a;
+      border-radius: 14px;
+      overflow: hidden;
+      width: 100%; max-width: 860px;
+      border: 1px solid var(--border);
+      animation: popIn .25s ease;
+    }
+    .boom-player-top {
+      padding: .8rem 1.2rem;
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1px solid var(--border);
+    }
+    .boom-player-top span { font-size: .82rem; color: var(--muted); }
+    .boom-player-close {
+      background: none; border: none; color: var(--muted);
+      font-size: 1.4rem; cursor: pointer; transition: color .2s;
+    }
+    .boom-player-close:hover { color: var(--accent); }
+    .boom-video-wrap {
+      position: relative;
+      background: #000;
+      aspect-ratio: 16/9;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .boom-video-wrap video {
+      width: 100%; height: 100%; object-fit: contain;
+    }
+    .boom-video-placeholder {
+      text-align: center; padding: 3rem;
+      display: flex; flex-direction: column; align-items: center; gap: 1rem;
+    }
+    .boom-video-placeholder .big-play {
+      width: 80px; height: 80px;
+      background: var(--accent);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2rem;
+    }
+    .boom-video-placeholder h3 { font-size: 1.1rem; font-weight: 700; }
+    .boom-video-placeholder p { font-size: .82rem; color: var(--muted); max-width: 380px; line-height: 1.6; }
+    .boom-player-info { padding: 1rem 1.2rem; border-top: 1px solid var(--border); }
+    .boom-player-info h4 { font-size: 1rem; font-weight: 700; margin-bottom: .3rem; }
+    .boom-player-info p { font-size: .78rem; color: var(--muted); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 3rem 1.5rem 2rem;
+      margin-top: 4rem;
+    }
+    .footer-inner { max-width: 1200px; margin: 0 auto; }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+    .footer-col h4 {
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+    .footer-col a {
+      display: block;
+      font-size: .82rem;
+      color: var(--muted);
+      margin-bottom: .5rem;
+      transition: color .2s;
+    }
+    .footer-col a:hover { color: #fff; }
+    .footer-bottom {
+      border-top: 1px solid var(--border);
+      padding-top: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-logo { font-family: var(--font-head); font-size: 1.6rem; letter-spacing: 2px; }
+    .footer-logo span { color: var(--accent); }
+    .footer-copy { font-size: .72rem; color: var(--muted); }
+
+    /* ── OWNER SECTION ── */
+    .owner-section {
+      background: linear-gradient(135deg, #1a1a1a 0%, #242424 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem 2.5rem;
+      margin-bottom: 2.5rem;
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .owner-section::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2), var(--accent));
+    }
+    .owner-photo {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--accent);
+      flex-shrink: 0;
+      background: var(--surface2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+    }
+    .owner-photo-placeholder {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      border: 3px solid var(--accent);
+      flex-shrink: 0;
+      background: var(--surface2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+    }
+    .owner-info { flex: 1; }
+    .owner-tag {
+      font-size: .65rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: .4rem;
+    }
+    .owner-name {
+      font-family: var(--font-head);
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      letter-spacing: 3px;
+      color: #fff;
+      line-height: 1;
+      margin-bottom: .5rem;
+    }
+    .owner-name span { color: var(--accent); }
+    .owner-desc {
+      font-size: .82rem;
+      color: var(--muted);
+      font-weight: 300;
+    }
+    .owner-social {
+      display: flex;
+      gap: .6rem;
+      margin-top: .8rem;
+      flex-wrap: wrap;
+    }
+    .owner-social a {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: .72rem;
+      font-weight: 600;
+      transition: all .2s;
+      text-decoration: none;
+    }
+    .owner-social a:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .hero-section { grid-template-columns: 1fr; }
+      .sidebar-stories { flex-direction: row; overflow-x: auto; gap: .8rem; }
+      .story-item { min-width: 240px; }
+      .two-col { grid-template-columns: 1fr; }
+      .sticky-ad { position: static; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+      nav { display: none; }
+    }
+    @media (max-width: 600px) {
+      .footer-top { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-tag">🔴 BREAKING</div>
+  <div class="ticker-scroll">
+    <div class="ticker-inner">
+      <span>🔥 VIRAL: This boy became a crorepati in one night!</span>
+      <span>🌶️ HOT: Actress drops bombshell — internet is on fire!</span>
+      <span>🔥 VIRAL: Tea seller's son cracks UPSC with AIR 47!</span>
+      <span>🌶️ HOT: IPL's Biggest Six Today — Watch the Video!</span>
+      <span>🔥 VIRAL: Indian student shakes Silicon Valley!</span>
+      <span>🌶️ HOT: This Punjabi song hit #1 Worldwide in just 24 hours!</span>
+      <span>🔥 VIRAL: This boy became a crorepati in one night!</span>
+      <span>🌶️ HOT: Actress drops bombshell — internet is on fire!</span>
+      <span>🔥 VIRAL: Tea seller's son cracks UPSC with AIR 47!</span>
+      <span>🌶️ HOT: IPL's Biggest Six Today — Watch the Video!</span>
+      <span>🔥 VIRAL: Indian student shakes Silicon Valley!</span>
+      <span>🌶️ HOT: This Punjabi song hit #1 Worldwide in just 24 hours!</span>
+    </div></div></div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <a href="#" class="logo">Trending<span>Hub</span></a>
+    <nav>
+      <a href="#" class="active">Home</a>
+      <a href="#">Bollywood</a>
+      <a href="#">Cricket</a>
+      <a href="#">Viral</a>
+      <a href="#">Tech</a>
+      <a href="#">Life</a>
+    </nav>
+    <div style="display:flex;align-items:center;gap:.8rem;">
+      <div style="display:flex;align-items:center;gap:.4rem;background:#0a2a0a;border:1px solid #00c853;border-radius:20px;padding:5px 12px;font-size:.72rem;font-weight:700;color:#00c853;">
+        <span style="width:7px;height:7px;background:#00c853;border-radius:50%;animation:pulse 1.5s infinite;display:inline-block;"></span>
+        <span id="visitorCount">1,247</span> online now
+      </div>
+      <button class="search-btn" onclick="openSearch()">🔍 Search</button>
+    </div>
+  </div>
+</header>
+
+<!-- SEARCH MODAL -->
+<div class="search-modal" id="searchModal" onclick="handleModalClick(event)">
+  <div class="search-box">
+    <div class="search-input-wrap">
+      <span>🔍</span>
+      <input type="text" id="searchInput" placeholder="Search anything..." oninput="doSearch(this.value)" autofocus/>
+      <button class="search-close" onclick="closeSearch()">✕</button>
+    </div>
+    <div class="search-results" id="searchResults">
+      <div class="search-no-result" style="color:#555">Start typing...</div>
+    </div>
+  </div>
+</div>
+
+        
+        
+      </div>
+    </div>
+    <div style="font-size:.72rem; color:var(--muted); text-align:right">
+      📍 India &nbsp;·&nbsp; 🌐 TrendingHub &nbsp;·&nbsp; 📲 Follow on Instagram
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<main class="container">
+
+  <!-- TOP AD BANNER -->
+  <div class="ad-banner" style="min-height:90px;text-align:center"><ins class="adsbygoogle"
+     style="display:block"
+     data-ad-client="ca-pub-7784234472789906"
+     data-ad-slot="auto"
+     data-ad-format="auto"
+     data-full-width-responsive="true"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
+  <!-- HERO -->
+  <div class="hero-section">
+    <a class="hero-card" onclick="openArticle(0); return false;" href="#">
+      <img src="https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=900&q=80" alt="Hero"/>
+      <div class="overlay"></div>
+      <div class="hero-content">
+        <span class="badge">🔥 Viral</span>
+        <h1>Indian Student's App Shakes Silicon Valley — Valued at ₹50 Crore in 3 Months</h1>
+        <div class="meta">⏱ 3 min read &nbsp;·&nbsp; 2 hours ago &nbsp;·&nbsp; 48K views</div>
+      </div>
+    </a>
+
+    <div class="sidebar-stories">
+      <div class="story-item" onclick="openArticle(1)">
+        <img class="story-img" src="https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?w=300&q=80" alt="Cricket"/>
+        <div class="story-body">
+          <span class="badge orange" style="font-size:.6rem;padding:2px 6px;margin-bottom:4px">Cricket</span>
+          <h3>Rohit Sharma Breaks 15-Year Batting Record — The Whole World is Stunned!</h3>
+          <div class="meta">1 hour ago · 31K views</div>
+        </div>
+      </div>
+      <div class="story-item" onclick="openArticle(2)">
+        <img class="story-img" src="https://images.unsplash.com/photo-1505236858219-8359eb29e329?w=300&q=80" alt="Bollywood"/>
+        <div class="story-body">
+          <span class="badge blue" style="font-size:.6rem;padding:2px 6px;margin-bottom:4px">Bollywood</span>
+          <h3>This Film Trailer Made People Cry — 10 Crore Views in Just 2 Hours</h3>
+          <div class="meta">4 hours ago · 22K views</div>
+        </div>
+      </div>
+      <div class="story-item" onclick="openArticle(3)">
+        <img class="story-unsplash.com/photo-1518770660439-4636190af475?w=300&q=80" alt="Tech"/>
+        <img class="story-img" src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=300&q=80" alt="Tech"/>
+        <div class="story-body">
+          <span class="badge green" style="font-size:.6rem;padding:2px 6px;margin-bottom:4px">Tech</span>
+          <h3>Free 1TB Cloud Storage for Life — This Startup Changes Everything</h3>
+          <div class="meta">5 hours ago · 18K views</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOOM VIDEOS DEDICATED SECTION -->
+  <div style="margin:2rem 0;">
+    <div class="section-header">
+      <h2>🎬 BOOM VIDEOS</h2>
+      <div class="line"></div>
+    </div>
+
+    <!-- Click to reveal banner -->
+    <div id="boomRevealBtn" onclick="revealBoomVideos()" style="background:linear-gradient(135deg,#1a0000,#2a0000);border:2px solid var(--accent);border-radius:14px;padding:2.5rem;text-align:center;cursor:pointer;transition:all .3s;" onmouseover="this.style.background='linear-gradient(135deg,#2a0000,#3a0000)'" onmouseout="this.style.background='linear-gradient(135deg,#1a0000,#2a0000)'">
+      <div style="font-size:3rem;margin-bottom:.8rem;">🎬</div>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:3px;color:#fff;margin-bottom:.5rem;">BOOM VIDEOS</div>
+      <div style="font-size:.9rem;color:#aaa;margin-bottom:1.2rem;">6 Viral & Hot Videos — Watch Now!</div>
+      <div style="display:inline-flex;align-items:center;gap:.5rem;background:var(--accent);color:#fff;padding:10px 28px;border-radius:25px;font-size:.85rem;font-weight:700;letter-spacing:.06em;">▶ Watch Videos</div>
+    </div>
+
+    <!-- Hidden videos grid -->
+    <div id="boomVideosGrid" style="display:none; margin-top:1rem;">
+      <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; background:var(--surface); border-radius:14px; padding:1.5rem; border:1px solid var(--border);">
+        <div onclick="openBoomPlayer(0)" style="background:var(--surface2);border-radius:10px;overflow:hidden;cursor:pointer;border:1px solid var(--border);transition:transform .2s,border-color .2s;" onmouseover="this.style.transform='translateY(-4px)';this.style.borderColor='var(--accent)'" onmouseout="this.style.transform='';this.style.borderColor='var(--border)'">
+          <div style="background:#111;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;">
+            <div style="width:50px;height:50px;background:var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.2rem;animation:pulse 2s infinite;">▶</div>
+          </div>
+          <div style="padding:.8rem;">
+            <div style="font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:.3rem;">🔥 VIRAL</div>
+            <div style="font-size:.88rem;font-weight:700;">Boom 1</div>
+          </div>
+        </div>
+        <div onclick="openBoomPlayer(1)" style="background:var(--surface2);border-radius:10px;overflow:hidden;cursor:pointer;border:1px solid var(--border);transition:transform .2s,border-color .2s;" onmouseover="this.style.transform='translateY(-4px)';this.style.borderColor='var(--accent)'" onmouseout="this.style.transform='';this.style.borderColor='var(--border)'">
+          <div style="background:#111;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;">
+            <div style="width:50px;height:50px;background:var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.2rem;animation:pulse 2s infinite;">▶</div>
+          </div>
+          <div style="padding:.8rem;">
+            <div style="font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#ff9900;margin-bottom:.3rem;">🌶️ HOT</div>
+            <div style="font-size:.88rem;font-weight:700;">Boom 2</div>
+          </div>
+        </div>
+        <div onclick="openBoomPlayer(2)" style="background:var(--surface2);border-radius:10px;overflow:hidden;cursor:pointer;border:1px solid var(--border);transition:transform .2s,border-color .2s;" onmouseover="this.style.transform='translateY(-4px)';this.style.borderColor='var(--accent)'" onmouseout="this.style.transform='';this.style.borderColor='var(--border)'">
+          <div style="background:#111;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;">
+            <div style="width:50px;height:50px;background:var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.2rem;animation:pulse 2s infinite;">▶</div>
+          </div>
+          <div style="padding:.8rem;">
+            <div style="font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:.3rem;">🔥 VIRAL</div>
+            <div style="font-size:.88rem;font-weight:700;">Boom 3</div>
+          </div>
+        </div>
+        <div onclick="openBoomPlayer(3)" style="background:var(--surface2);border-radius:10px;overflow:hidden;cursor:pointer;border:1px solid var(--border);transition:transform .2s,border-color .2s;" onmouseover="this.style.transform='translateY(-4px)';this.style.borderColor='var(--accent)'" onmouseout="this.style.transform='';this.style.borderColor='var(--border)'">
+          <div style="background:#111;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;">
+            <div style="width:50px;height:50px;background:var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.2rem;animation:pulse 2s infinite;">▶</div>
+          </div>
+          <div style="padding:.8rem;">
+            <div style="font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#ff9900;margin-bottom:.3rem;">🌶️ HOT</div>
+            <div style="font-size:.88rem;font-weight:700;">Boom 4</div>
+          </div>
+        </div>
+        <div onclick="openBoomPlayer(4)" style="background:var(--surface2);border-radius:10px;overflow:hidden;cursor:pointer;border:1px solid var(--border);transition:transform .2s,border-color .2s;" onmouseover="this.style.transform='translateY(-4px)';this.style.borderColor='var(--accent)'" onmouseout="this.style.transform='';this.style.borderColor='var(--border)'">
+          <div style="background:#111;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;">
+            <div style="width:50px;height:50px;background:var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.2rem;animation:pulse 2s infinite;">▶</div>
+          </div>
+          <div style="padding:.8rem;">
+            <div style="font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:.3rem;">🔥 VIRAL</div>
+            <div style="font-size:.88rem;font-weight:700;">Boom 5</div>
+          </div>
+        </div>
+        <div onclick="openBoomPlayer(5)" style="background:var(--surface2);border-radius:10px;overflow:hidden;cursor:pointer;border:1px solid var(--border);transition:transform .2s,border-color .2s;" onmouseover="this.style.transform='translateY(-4px)';this.style.borderColor='var(--accent)'" onmouseout="this.style.transform='';this.style.borderColor='var(--border)'">
+          <div style="background:#111;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;">
+            <div style="width:50px;height:50px;background:var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.2rem;animation:pulse 2s infinite;">▶</div>
+          </div>
+          <div style="padding:.8rem;">
+            <div style="font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#ff9900;margin-bottom:.3rem;">🌶️ HOT</div>
+            <div style="font-size:.88rem;font-weight:700;">Boom 6</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOP 10 LISTS SECTION -->
+  <div style="margin:2rem 0;">
+    <div class="section-header">
+      <h2>🏆 TOP 10 LISTS</h2>
+      <div class="line"></div>
+    </div>
+
+    <!-- Top 10 Category Tabs -->
+    <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1.2rem;">
+      <button onclick="showTop10('richest')" id="tab-richest" style="background:var(--accent);color:#fff;border:none;padding:8px 18px;border-radius:20px;font-size:.8rem;font-weight:700;cursor:pointer;">💰 Richest Indians</button>
+      <button onclick="showTop10('cars')" id="tab-cars" style="background:var(--surface2);color:#aaa;border:1px solid var(--border);padding:8px 18px;border-radius:20px;font-size:.8rem;font-weight:700;cursor:pointer;">🚗 Fastest Cars</button>
+      <button onclick="showTop10('cricketers')" id="tab-cricketers" style="background:var(--surface2);color:#aaa;border:1px solid var(--border);padding:8px 18px;border-radius:20px;font-size:.8rem;font-weight:700;cursor:pointer;">🏏 Indian Cricketers</button>
+      <button onclick="showTop10('movies')" id="tab-movies" style="background:var(--surface2);color:#aaa;border:1px solid var(--border);padding:8px 18px;border-radius:20px;font-size:.8rem;font-weight:700;cursor:pointer;">🎬 Bollywood Movies</button>
+      <button onclick="showTop10('cities')" id="tab-cities" style="background:var(--surface2);color:#aaa;border:1px solid var(--border);padding:8px 18px;border-radius:20px;font-size:.8rem;font-weight:700;cursor:pointer;">🏙️ Indian Cities</button>
+    </div>
+
+    <!-- Top 10 Content Box -->
+    <div id="top10Box" style="background:var(--surface);border-radius:14px;border:1px solid var(--border);overflow:hidden;">
+      <div id="top10Content"></div>
+    </div>
+  </div>
+
+  <!-- TRENDING NOW SECTION -->
+  <div class="two-col">
+    <div>
+      <div class="section-header">
+        <h2>🔥 TRENDING NOW</h2>
+        <div class="line"></div>
+        <a href="#" class="see-all">View All →</a>
+      </div>
+
+      <div class="cards-grid">
+        <div class="card" onclick="openArticle(4)">
+          <div class="card-thumb">
+            <img src="https://images.unsplash.com/photo-1567581935884-3349723552ca?w=600&q=80" alt=""/>
+            <span class="views-badge">👁 45K</span>
+          </div>
+          <div class="card-body">
+            <span class="badge" style="font-size:.6rem;margin-bottom:.5rem">Viral</span>
+            <h3>चाय वाले के बेटे ने पाई UPSC में AIR 47 — पूरे गाँव में जश्न!</h3>
+            <p>A boy from a small village in Rajasthan cracked UPSC and inspired the entire world.</p>
+            <div class="card-meta"><span>Anuj Sharma</span><span>3 hrs ago</span></div>
+          </div>
+        </div>
+
+        <div class="card" onclick="openArticle(5)">
+          <div class="card-thumb">
+            <img src="https://images.unsplash.com/photo-1606167668584-78701c57f13d?w=600&q=80" alt=""/>
+            <span class="views-badge">👁 38K</span>
+          </div>
+          <div class="card-body">
+            <span class="badge orange" style="font-size:.6rem;margin-bottom:.5rem">Health</span>
+            <h3>Eat This One Thing Every Morning on Empty Stomach — Results Guaranteed in 30 Days</h3>
+            <p>Doctors are amazed — this traditional remedy seriously works for weight loss.</p>
+            <div class="card-meta"><span>Dr. Priya</span><span>5 hrs ago</span></div>
+          </div>
+        </div>
+
+        <div class="card" onclick="openArticle(6)">
+          <div class="card-thumb">
+            <img src="https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?w=600&q=80" alt=""/>
+            <span class="views-badge">👁 29K</span>
+          </div>
+          <div class="card-body">
+            <span class="badge blue" style="font-size:.6rem;margin-bottom:.5rem">Tech</span>
+            <h3>Jio New Plan — Unlimited 5G at Just ₹99, India Goes Wild!</h3>
+            <p>Jio launches its most affordable 5G plan with unlimited data and calls.</p>
+            <div class="card-meta"><span>Tech Desk</span><span>6 hrs ago</span></div>
+          </div>
+        </div>
+
+        <div class="card" onclick="openArticle(7)">
+          <div class="card-thumb">
+            <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&q=80" alt=""/>
+            <span class="views-badge">👁 22K</span>
+          </div>
+          <div class="card-body">
+            <span class="badge green" style="font-size:.6rem;margin-bottom:.5rem">Food</span>
+            <h3>The Dhaba That Makes Celebrities Go Crazy — What Is The Secret?</h3>
+            <p>The secret of a small Delhi eatery revealed — why there's a queue here every single day.</p>
+            <div class="card-meta"><span>Foodie Desk</span><span>8 hrs ago</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MID AD -->
+      <div class="ad-banner" style="min-height:90px;text-align:center"><ins class="adsbygoogle"
+     style="display:block"
+     data-ad-client="ca-pub-7784234472789906"
+     data-ad-slot="auto"
+     data-ad-format="auto"
+     data-full-width-responsive="true"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
+      <!-- MID AD -->
+      <div class="ad-banner" style="min-height:90px;text-align:center"><ins class="adsbygoogle"
+     style="display:block"
+     data-ad-client="ca-pub-7784234472789906"
+     data-ad-slot="auto"
+     data-ad-format="auto"
+     data-full-width-responsive="true"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
+      <!-- BOOM VIDEOS SECTION ON HOMEPAGE -->
+      <div class="section-header">
+        <h2>🎬 BOOM VIDEOS</h2>
+        <div class="line"></div>
+        <a href="#" class="see-all" onclick="openBoom(); return false;">View All →</a>
+      </div>
+
+      <div class="cards-grid">
+        <div class="card" onclick="openBoom(); openBoomPlayer(0)">
+          <div class="card-thumb">
+            <div style="width:60px;height:60px;background:#ff3d3d;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.5rem;animation:pulse 2s infinite;">▶</div><span class="views-badge" style="position:absolute;bottom:8px;right:8px;">▶ Play</span>
+          </div>
+          <div class="card-body">
+            <span class="badge" style="font-size:.6rem;margin-bottom:.5rem">🔥 Viral</span>
+            <h3>Boom 1</h3>
+            <div class="card-meta"><span>👁 2.4M views</span><span>3 days ago</span></div>
+          </div>
+        </div>
+
+        <div class="card" onclick="openBoom(); openBoomPlayer(1)">
+          <div class="card-thumb">
+            <div style="width:60px;height:60px;background:#ff3d3d;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.5rem;animation:pulse 2s infinite;">▶</div><span class="views-badge" style="position:absolute;bottom:8px;right:8px;">▶ Play</span>
+          </div>
+          <div class="card-body">
+            <span class="badge orange" style="font-size:.6rem;margin-bottom:.5rem">🌶️ HOT</span>
+            <h3>Boom 2</h3>
+            <div class="card-meta"><span>👁 1.8M views</span><span>2 days ago</span></div>
+          </div>
+        </div>
+
+        <div class="card" onclick="openBoom(); openBoomPlayer(2)">
+          <div class="card-thumb">
+            <div style="width:60px;height:60px;background:#ff3d3d;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.5rem;animation:pulse 2s infinite;">▶</div><span class="views-badge" style="position:absolute;bottom:8px;right:8px;">▶ Play</span>
+          </div>
+          <div class="card-body">
+            <span class="badge blue" style="font-size:.6rem;margin-bottom:.5rem">🔥 VIRAL</span>
+            <h3>Boom 3</h3>
+            <div class="card-meta"><span>👁 3.1M views</span><span>1 day ago</span></div>
+          </div>
+        </div>
+
+        <div class="card" onclick="openBoom(); openBoomPlayer(3)">
+          <div class="card-thumb">
+            <div style="width:60px;height:60px;background:#ff3d3d;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.5rem;animation:pulse 2s infinite;">▶</div><span class="views-badge" style="position:absolute;bottom:8px;right:8px;">▶ Play</span>
+          </div>
+          <div class="card-body">
+            <span class="badge green" style="font-size:.6rem;margin-bottom:.5rem">🌶️ HOT</span>
+            <h3>Boom 4</h3>
+            <div class="card-meta"><span>👁 4.5M views</span><span>5 days ago</span></div>
+          </div>
+        </div>
+
+        <div class="card" onclick="openBoom(); openBoomPlayer(4)">
+          <div class="card-thumb">
+            <div style="width:60px;height:60px;background:#ff3d3d;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.5rem;animation:pulse 2s infinite;">▶</div><span class="views-badge" style="position:absolute;bottom:8px;right:8px;">▶ Play</span>
+          </div>
+          <div class="card-body">
+            <span class="badge" style="font-size:.6rem;margin-bottom:.5rem">🔥 VIRAL</span>
+            <h3>Boom 5</h3>
+            <div class="card-meta"><span>👁 900K views</span><span>4 days ago</span></div>
+          </div>
+        </div>
+
+        <div class="card" onclick="openBoom(); openBoomPlayer(5)">
+          <div class="card-thumb">
+            <div style="width:60px;height:60px;background:#ff3d3d;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.5rem;animation:pulse 2s infinite;">▶</div><span class="views-badge" style="position:absolute;bottom:8px;right:8px;">▶ Play</span>
+          </div>
+          <div class="card-body">
+            <span class="badge orange" style="font-size:.6rem;margin-bottom:.5rem">🌶️ HOT</span>
+            <h3>Boom 6</h3>
+            <div class="card-meta"><span>👁 1.2M views</span><span>6 days ago</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MORE CARDS -->
+      <div class="section-header">
+        <h2>🎬 BOLLYWOOD</h2>
+        <div class="line"></div>
+        <a href="#" class="see-all">View All →</a>
+      </div>
+
+      <div class="cards-grid">
+        <div class="card" onclick="openArticle(8)">
+          <div class="card-thumb">
+            <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=600&q=80" alt=""/>
+            <span class="views-badge">👁 55K</span>
+          </div>
+          <div class="card-body">
+            <span class="badge blue" style="font-size:.6rem;margin-bottom:.5rem">Bollywood</span>
+            <h3>SRK's New Film First Look Drops — Fans Are Going Absolutely Crazy!</h3>
+            <p>Shah Rukh Khan's upcoming mega-budget film's official first look is out — and the internet has broken.</p>
+            <div class="card-meta"><span>Filmi Desk</span><span>1 hr ago</span></div>
+          </div>
+        </div>
+
+        <div class="card" onclick="openArticle(9)">
+          <div class="card-thumb">
+            <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?w=600&q=80" alt=""/>
+            <span class="views-badge">👁 41K</span>
+          </div>
+          <div class="card-body">
+            <span class="badge orange" style="font-size:.6rem;margin-bottom:.5rem">Gossip</span>
+            <h3>Actress reveals — "Surviving in Bollywood is extremely difficult"</h3>
+            <p>A popular actress said something in an interview that shook the entire industry.</p>
+            <div class="card-meta"><span>Entertainment</span><span>2 hrs ago</span></div>
+          </div>
+        </div>
+
+        <div class="card" onclick="openArticle(10)">
+          <div class="card-thumb">
+            <img src="https://images.unsplash.com/photo-1574267432553-4b4628081c31?w=600&q=80" alt=""/>
+            <span class="views-badge">👁 33K</span>
+          </div>
+          <div class="card-body">
+            <span class="badge" style="font-size:.6rem;margin-bottom:.5rem">Music</span>
+            <h3>Punjabi Teen Records Song on Phone — Hits #1 Worldwide in 24 Hours!</h3>
+            <p>A newcomer singer's first song went so viral it broke records on YouTube.</p>
+            <div class="card-meta"><span>Music Desk</span><span>3 hrs ago</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SIDEBAR -->
+    <div class="sticky-ad">
+      <div class="side-ad" style="min-height:250px"><ins class="adsbygoogle"
+     style="display:block"
+     data-ad-client="ca-pub-7784234472789906"
+     data-ad-slot="auto"
+     data-ad-format="auto"
+     data-full-width-responsive="true"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
+      <div class="section-header" style="margin-top:0">
+        <h2>📈 POPULAR</h2>
+        <div class="line"></div>
+      </div>
+
+      <div class="popular-list">
+        <div class="popular-item" onclick="openArticle(4)">
+          <div class="pop-num">1</div>
+          <div>
+            <h4>Tea Seller's Son Becomes IAS Officer</h4>
+            <div class="meta">45K views</div>
+          </div>
+        </div>
+        <div class="popular-item" onclick="openArticle(0)">
+          <div class="pop-num">2</div>
+          <div>
+            <h4>Indian Student Shakes Silicon Valley</h4>
+            <div class="meta">48K views</div>
+          </div>
+        </div>
+        <div class="popular-item" onclick="openArticle(8)">
+          <div class="pop-num">3</div>
+          <div>
+            <h4>SRK's New Film First Look Drops</h4>
+            <div class="meta">55K views</div>
+          </div>
+        </div>
+        <div class="popular-item" onclick="openArticle(1)">
+          <div class="pop-num">4</div>
+          <div>
+            <h4>Rohit Breaks 15-Year Batting Record</h4>
+            <div class="meta">31K views</div>
+          </div>
+        </div>
+        <div class="popular-item" onclick="openArticle(6)">
+          <div class="pop-num">5</div>
+          <div>
+            <h4>Jio's New Plan at Just ₹99</h4>
+            <div class="meta">29K views</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="side-ad" style="min-height:250px"><ins class="adsbygoogle"
+     style="display:block"
+     data-ad-client="ca-pub-7784234472789906"
+     data-ad-slot="auto"
+     data-ad-format="auto"
+     data-full-width-responsive="true"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+    </div>
+  </div>
+
+</main>
+
+    </div>
+    
+      
+      
+      
+    </div>
+  </div>
+</div>
+
+      
+      
+      
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-col">
+        <h4>Categories</h4>
+        <a href="#" onclick="scrollToTop()">Bollywood</a>
+        <a href="#" onclick="scrollToTop()">Cricket & Sports</a>
+        <a href="#" onclick="scrollToTop()">Technology</a>
+        <a href="#" onclick="scrollToTop()">Viral Stories</a>
+        <a href="#" onclick="scrollToTop()">Health & Life</a>
+        <a href="#" onclick="scrollToTop()">Food</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#" onclick="openPage('about')">About Us</a>
+        <a href="#" onclick="openPage('contact')">Contact Us</a>
+        <a href="#" onclick="openPage('advertise')">Advertise With Us</a>
+        <a href="#" onclick="openPage('write')">Write For Us</a>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <a href="#" onclick="openPage('privacy')">Privacy Policy</a>
+        <a href="#" onclick="openPage('terms')">Terms of Service</a>
+        <a href="#" onclick="openPage('cookie')">Cookie Policy</a>
+        <a href="#" onclick="openPage('disclaimer')">Disclaimer</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-logo">Trending<span>Hub</span></div>
+      <div class="footer-copy">© 2026 TrendingHub . All rights reserved.</div>
+    </div>
+  </div>
+</footer>
+
+<!-- BOOM VIDEO PAGE -->
+<div class="boom-overlay" id="boomOverlay">
+  <div class="boom-header">
+    <div class="boom-logo">BOOM <span>VIDEO</span></div>
+    <button class="boom-close" onclick="closeBoom()">✕ Go Back</button>
+  </div>
+  <div class="boom-inner">
+    <div class="boom-hero">
+      <h1>BOOM <span>VIDEO</span></h1>
+      <p>🔥 India's Most Viral Videos — Only on TrendingHub!</p>
+    </div>
+
+    <!-- AdSense placeholder in Boom -->
+    <div class="ad-banner" style="min-height:90px;text-align:center"><ins class="adsbygoogle"
+     style="display:block"
+     data-ad-client="ca-pub-7784234472789906"
+     data-ad-slot="auto"
+     data-ad-format="auto"
+     data-full-width-responsive="true"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
+    <div class="boom-grid">
+      <div class="boom-card" onclick="openBoomPlayer(0)">
+        <div class="boom-thumb" style="background:#111;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;position:relative;"><div class="boom-play-btn"><div class="boom-play-icon">▶</div></div>
+          <span class="boom-duration">12:34</span>
+        </div>
+        <div class="boom-card-body">
+          <div class="boom-cat">🔥 VIRAL</div>
+          <h3>Boom 1</h3>
+          <div class="boom-card-meta"><span>👁 2.4M views</span><span>3 days ago</span></div>
+        </div>
+      </div>
+
+      <div class="boom-card" onclick="openBoomPlayer(1)">
+        <div class="boom-thumb" style="background:#111;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;position:relative;"><div class="boom-play-btn"><div class="boom-play-icon">▶</div></div>
+          <span class="boom-duration">8:21</span>
+        </div>
+        <div class="boom-card-body">
+          <div class="boom-cat">🌶️ HOT</div>
+          <h3>Boom 2</h3>
+          <div class="boom-card-meta"><span>👁 1.8M views</span><span>2 days ago</span></div>
+        </div>
+      </div>
+
+      <div class="boom-card" onclick="openBoomPlayer(2)">
+        <div class="boom-thumb" style="background:#111;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;position:relative;"><div class="boom-play-btn"><div class="boom-play-icon">▶</div></div>
+          <span class="boom-duration">4:05</span>
+        </div>
+        <div class="boom-card-body">
+          <div class="boom-cat">🔥 VIRAL</div>
+          <h3>Boom 3</h3>
+          <div class="boom-card-meta"><span>👁 3.1M views</span><span>1 day ago</span></div>
+        </div>
+      </div>
+
+      <div class="boom-card" onclick="openBoomPlayer(3)">
+        <div class="boom-thumb" style="background:#111;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;position:relative;"><div class="boom-play-btn"><div class="boom-play-icon">▶</div></div>
+          <span class="boom-duration">15:47</span>
+        </div>
+        <div class="boom-card-body">
+          <div class="boom-cat">🌶️ HOT</div>
+          <h3>Boom 4</h3>
+          <div class="boom-card-meta"><span>👁 4.5M views</span><span>5 days ago</span></div>
+        </div>
+      </div>
+
+      <div class="boom-card" onclick="openBoomPlayer(4)">
+        <div class="boom-thumb" style="background:#111;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;position:relative;"><div class="boom-play-btn"><div class="boom-play-icon">▶</div></div>
+          <span class="boom-duration">6:18</span>
+        </div>
+        <div class="boom-card-body">
+          <div class="boom-cat">🔥 VIRAL</div>
+          <h3>Boom 5</h3>
+          <div class="boom-card-meta"><span>👁 900K views</span><span>4 days ago</span></div>
+        </div>
+      </div>
+
+      <div class="boom-card" onclick="openBoomPlayer(5)">
+        <div class="boom-thumb" style="background:#111;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;position:relative;"><div class="boom-play-btn"><div class="boom-play-icon">▶</div></div>
+          <span class="boom-duration">9:52</span>
+        </div>
+        <div class="boom-card-body">
+          <div class="boom-cat">🌶️ HOT</div>
+          <h3>Boom 6</h3>
+          <div class="boom-card-meta"><span>👁 1.2M views</span><span>6 days ago</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BOOM VIDEO PLAYER MODAL -->
+<div class="boom-player-modal" id="boomPlayerModal" onclick="handlePlayerClick(event)">
+  <div class="boom-player-box">
+    <div class="boom-player-top">
+      <span id="boomPlayerCat">🔥 Viral</span>
+      <button class="boom-player-close" onclick="closeBoomPlayer()">✕</button>
+    </div>
+
+    <!-- AD SCREEN (shows first) -->
+    <div id="adScreen" class="boom-video-wrap" style="position:relative; background:#000; aspect-ratio:16/9; display:flex; align-items:center; justify-content:center; flex-direction:column;">
+      <!-- Ad image/banner -->
+      <img id="adImage" src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=900&q=80" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5;" alt="ad"/>
+      <div style="position:absolute;inset:0;background:linear-gradient(to top, rgba(0,0,0,.9), rgba(0,0,0,.3));"></div>
+
+      <!-- Ad label top left -->
+      <div style="position:absolute;top:12px;left:12px;background:rgba(0,0,0,.7);color:#ffcc00;font-size:.65rem;font-weight:700;padding:4px 10px;border-radius:4px;letter-spacing:.08em;">📢 ADVERTISEMENT</div>
+
+      <!-- Ad content center -->
+      <div style="position:relative;text-align:center;padding:1.5rem;">
+        <div style="font-size:.7rem;color:#aaa;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.5rem;">Sponsored</div>
+        <div id="adTitle" style="font-family:'Bebas Neue',sans-serif;font-size:clamp(1.4rem,3vw,2.2rem);letter-spacing:3px;color:#fff;margin-bottom:.5rem;">Best Deals Today!</div>
+        <div id="adSubtitle" style="font-size:.82rem;color:#ccc;margin-bottom:1rem;">Special offer today only — 70% OFF!</div>
+        <div style="display:inline-block;background:#ff3d3d;color:#fff;padding:8px 22px;border-radius:20px;font-size:.78rem;font-weight:700;cursor:pointer;" onclick="skipAd()">Visit Now →</div>
+      </div>
+
+      <!-- Skip button bottom right -->
+      <div style="position:absolute;bottom:14px;right:14px;display:flex;align-items:center;gap:.6rem;">
+        <div id="skipBtn" style="background:rgba(0,0,0,.75);color:#aaa;font-size:.72rem;font-weight:600;padding:7px 14px;border-radius:4px;cursor:not-allowed;border:1px solid #444;" onclick="skipAd()">
+          Skip Ad &nbsp;<span id="skipCountdown" style="color:#ff3d3d;font-weight:700;">5</span>
+        </div>
+      </div>
+
+      <!-- Progress bar -->
+      <div style="position:absolute;bottom:0;left:0;right:0;height:3px;background:#333;">
+        <div id="adProgressBar" style="height:100%;background:#ff3d3d;width:0%;transition:width .1s linear;"></div>
+      </div>
+    </div>
+
+    <!-- VIDEO SCREEN (Google Ad after skip) -->
+    <div id="videoScreen" class="boom-video-wrap" style="display:none; background:#111; aspect-ratio:16/9; align-items:center; justify-content:center; flex-direction:column; padding:1rem;">
+      <div style="width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;">
+        <!-- Google AdSense Ad -->
+        <ins class="adsbygoogle"
+          style="display:block;width:100%;min-height:200px"
+          data-ad-client="ca-pub-7784234472789906"
+          data-ad-slot="auto"
+          data-ad-format="auto"
+          data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+        <p style="font-size:.75rem;color:#555;margin-top:.5rem;">Video loading...</p>
+      </div>
+    </div>
+
+    <div class="boom-player-info" style="padding:1rem 1.2rem;border-top:1px solid #2e2e2e;">
+      <h4 id="boomPlayerFullTitle" style="font-size:1rem;font-weight:700;margin-bottom:.3rem;"></h4>
+      <p id="boomPlayerMeta" style="font-size:.78rem;color:#888;"></p>
+    </div>
+  </div>
+</div>
+
+<!-- PAGES OVERLAY -->
+<div class="article-overlay" id="pageOverlay">
+  <div class="article-inner">
+    <div class="article-back" onclick="closePage()">← Go Back</div>
+    <div id="pageContent"></div>
+  </div>
+</div>
+
+<!-- ARTICLE OVERLAY -->
+<div class="article-overlay" id="articleOverlay">
+  <div class="article-inner">
+    <div class="article-back" onclick="closeArticle()">← Go Back</div>
+    <div style="display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin-bottom:.8rem;">
+      <span class="badge" id="artBadge">Viral</span>
+      <span style="display:inline-flex;align-items:center;gap:.3rem;background:#0a2a0a;border:1px solid #00c853;color:#00c853;font-size:.65rem;font-weight:700;padding:3px 9px;border-radius:20px;letter-spacing:.06em;">✓ VERIFIED NEWS</span>
+    </div>
+    <h1 id="artTitle"></h1>
+    <div class="article-meta">
+      <span id="artAuthor"></span>
+      <span id="artDate"></span>
+      <span id="artViews"></span>
+    </div>
+    <img class="article-img" id="artImg" src="" alt=""/>
+
+    <!-- In-article ad top -->
+    <div class="in-article-ad"><ins class="adsbygoogle"
+     style="display:block"
+     data-ad-client="ca-pub-7784234472789906"
+     data-ad-slot="auto"
+     data-ad-format="auto"
+     data-full-width-responsive="true"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
+    <div class="article-body" id="artBody"></div>
+
+    <!-- In-article ad bottom -->
+    <div class="in-article-ad"><ins class="adsbygoogle"
+     style="display:block"
+     data-ad-client="ca-pub-7784234472789906"
+     data-ad-slot="auto"
+     data-ad-format="auto"
+     data-full-width-responsive="true"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
+    <!-- COMMENTS SECTION -->
+    <div style="margin-top:2.5rem;border-top:1px solid var(--border);padding-top:2rem;">
+      <h3 style="font-size:1.1rem;font-weight:700;margin-bottom:1.2rem;">💬 Comments (<span id="commentCount">0</span>)</h3>
+
+      <!-- Comment Input -->
+      <div style="background:var(--surface2);border-radius:10px;padding:1rem;margin-bottom:1.5rem;border:1px solid var(--border);">
+        <input id="commentName" type="text" placeholder="Your name..." style="width:100%;background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:8px 12px;color:#fff;font-size:.85rem;margin-bottom:.6rem;outline:none;font-family:var(--font-body)"/>
+        <textarea id="commentText" placeholder="Write your comment..." style="width:100%;background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:8px 12px;color:#fff;font-size:.85rem;resize:none;height:80px;outline:none;font-family:var(--font-body);"></textarea>
+        <button onclick="submitComment()" style="background:var(--accent);border:none;color:#fff;padding:8px 20px;border-radius:6px;font-size:.82rem;font-weight:700;cursor:pointer;margin-top:.5rem;">Post Comment →</button>
+      </div>
+
+      <!-- Comments List -->
+      <div id="commentsList"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const articles = [
+  {
+    badge:"Viral", title:"Indian Student's App Shakes Silicon Valley — Valued at ₹50 Crore in 3 Months",
+    author:"Tech Desk", date:"11 March 2026", views:"48K views",
+    img:"https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=900&q=80",
+    body:`<p>A 22-year-old student from Mumbai, <strong>Arjun Nair</strong>, has built a productivity app called <strong>"FlowMind"</strong> that went globally viral within just three months — built entirely alone, on a single laptop, with zero funding.</p>
+    <h2>How It All Started</h2>
+    <p>Arjun developed the app in six months to solve a focus problem he saw among his college friends. When he launched on Product Hunt, it became #1 Product of the Day. Within a week, three Silicon Valley investors reached out. Today, its valuation stands at over <strong>₹50 crore</strong>.</p>
+    <h2>India's Proud Moment</h2>
+    <p>Arjun says: "I wanted to prove that world-class products can come from India. And this is just the beginning." His story has inspired millions of young Indians across the country.</p>`
+  },
+  {
+    badge:"Cricket", title:"रोहित शर्मा ने 15 साल पुराना रिकॉर्ड तोड़ा — पूरी दुनिया हैरान!",
+    author:"स्पोर्ट्स डेस्क", date:"11 मार्च 2026", views:"३१ हजार व्यूज़",
+    img:"https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?w=900&q=80",
+    body:`<p>आज के आईपीएल मैच में <strong>रोहित शर्मा</strong> ने वह कर दिखाया जो पिछले 15 सालों में कोई नहीं कर पाया था। स्टेडियम में बैठा हर दर्शक अपनी सीट से खड़ा हो गया।</p>
+    <h2>क्या था रिकॉर्ड?</h2>
+    <p>रोहित ने मात्र 42 गेंदों में 110 रन बनाए — यह टी-20 क्रिकेट का नया मानक बन गया। पहले यह रिकॉर्ड वीरेंद्र सहवाग के नाम था जो 2011 में बना था।</p>
+    <h2>भारत की प्रतिक्रिया</h2>
+    <p>ट्विटर पर "ROHIT" ट्रेंड कर रहा है। पूर्व भारतीय कोच ने कहा, "रोहित अभी भी अपने सर्वश्रेष्ठ फॉर्म में हैं।" प्रशंसकों का एक ही संदेश है — <strong>भारत की जीत पक्की!</strong></p>`
+  },
+  {
+    badge:"Bollywood", title:"इस फिल्म का ट्रेलर देख कर लोग रो पड़े — 2 घंटे में 10 करोड़ व्यूज़!",
+    author:"फिल्मी डेस्क", date:"11 मार्च 2026", views:"२२ हजार व्यूज़",
+    img:"https://images.unsplash.com/photo-1505236858219-8359eb29e329?w=900&q=80",
+    body:`<p>बॉलीवुड की आगामी फिल्म <strong>"आसमान"</strong> का ट्रेलर आज रिलीज़ हुआ और पूरा इंटरनेट एक ही बात कह रहा है — "यह तो बहुत भावनात्मक है!"</p>
+    <h2>ट्रेलर की खास बात</h2>
+    <p>फिल्म की कहानी एक पिता और बेटे के रिश्ते पर आधारित है। कमेंट्स में लोग लिख रहे हैं कि उन्हें सच में आँसू आ गए। फिल्म का संगीत भी पहले से ट्रेंडिंग है।</p>
+    <h2>बॉक्स ऑफिस पूर्वानुमान</h2>
+    <p>व्यापार विशेषज्ञों का मानना है कि फिल्म पहले सप्ताहांत में ही ₹200 करोड़+ का संग्रह कर सकती है। रिलीज़ की तारीख — <strong>14 मार्च 2026</strong>।</p>`
+  },
+  {
+    badge:"Tech", title:"Free 1TB Cloud Storage for Indians — New Startup Changes the Game",
+    author:"Tech Desk", date:"11 March 2026", views:"18K views",
+    img:"https://images.unsplash.com/photo-1518770660439-4636190af475?w=900&q=80",
+    body:`<p>An Indian startup has launched <strong>"CloudDesh"</strong> — offering 1TB of FREE lifetime cloud storage. No subscription, no hidden charges, no catch.</p>
+    <h2>Why Are They Doing This?</h2>
+    <p>The company runs on an ad-based revenue model, allowing them to offer premium storage for free. The service already has 50 lakh users. Available on Android and iOS — sign-up requires only a phone number.</p>
+    <h2>Is It Safe?</h2>
+    <p>Data centers are in India and comply with government regulations. Security experts rated it safe in initial reviews. That said, keeping personal backups elsewhere is always recommended.</p>`
+  },
+  {
+    badge:"Viral", title:"चाय वाले के बेटे ने पाई UPSC में AIR 47 — पूरे गाँव में जश्न!",
+    author:"अनुज शर्मा", date:"11 मार्च 2026", views:"४५ हजार व्यूज़",
+    img:"https://images.unsplash.com/photo-1567581935884-3349723552ca?w=900&q=80",
+    body:`<p>राजस्थान के सीकर जिले में चाय की दुकान चलाने वाले <strong>रमेश कुमार</strong> के बेटे <strong>विकास कुमार</strong> ने यूपीएससी 2025 में <strong>AIR 47</strong> हासिल की। यह खबर सुनकर पूरा गाँव खुशी से झूम उठा।</p>
+    <h2>संघर्ष की कहानी</h2>
+    <p>विकास के घर में बिजली सिर्फ 4-5 घंटे आती थी। पिताजी रोज ₹500-700 कमाते थे। फिर भी विकास पुस्तकालय में 14-14 घंटे पढ़ते थे। तीसरी कोशिश में उन्होंने यह सपना पूरा किया।</p>
+    <h2>पूरे देश का सलाम</h2>
+    <p>सोशल मीडिया पर उनकी तस्वीर वायरल है। लाखों लोग बधाई दे रहे हैं। यह कहानी याद दिलाती है — <strong>प्रतिभा और मेहनत के लिए कोई बाधा नहीं होती।</strong></p>`
+  },
+  {
+    badge:"Health", title:"रोज सुबह खाली पेट यह एक चीज खाओ — 30 दिन में फर्क गारंटी!",
+    author:"डॉ. प्रिया", date:"11 मार्च 2026", views:"३८ हजार व्यूज़",
+    img:"https://images.unsplash.com/photo-1606167668584-78701c57f13d?w=900&q=80",
+    body:`<p>आयुर्वेद में पुराना नुस्खा है और अब आधुनिक विज्ञान ने भी इसे प्रमाणित कर दिया — बात है <strong>भीगी मेथी के दानों</strong> की।</p>
+    <h2>कैसे करें?</h2>
+    <p>रात को 1 चम्मच मेथी पानी में भिगोएं। सुबह खाली पेट वह पानी पिएं और मेथी चबाएं। यह रक्त शर्करा, पाचन और वजन तीनों पर सकारात्मक प्रभाव डालती है।</p>
+    <h2>सावधानी</h2>
+    <p>कोई भी बदलाव शुरू करने से पहले डॉक्टर से अवश्य सलाह लें — विशेषकर यदि आप दवा ले रहे हैं। यह सामान्य स्वास्थ्य सुझाव है, चिकित्सीय सलाह नहीं।</p>`
+  },
+  {
+    badge:"Tech", title:"Jio Launches Unlimited 5G Plan at ₹99 — India Goes Wild!",
+    author:"Tech Desk", date:"11 March 2026", views:"29K views",
+    img:"https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?w=900&q=80",
+    body:`<p>Reliance Jio has announced a new prepaid plan offering unlimited 5G data for just ₹99 — valid for 28 days, with unlimited voice calls and 1GB/day high-speed data.</p>
+    <h2>Plan Details</h2>
+    <p>Designed for students and budget users, the plan includes free JioCinema subscription and 100 SMS per day. Airtel and Vi are yet to respond, but industry analysts expect competing plans within weeks.</p>
+    <h2>When Is It Available?</h2>
+    <p>Currently live in select circles. Nationwide rollout from <strong>15 March 2026</strong> via MyJio app or any Jio store.</p>`
+  },
+  {
+    badge:"Food", title:"इस ढाबे का खाना खाकर सेलेब्रिटी भी हो जाते हैं दीवाने!",
+    author:"फूडी डेस्क", date:"11 मार्च 2026", views:"२२ हजार व्यूज़",
+    img:"https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=900&q=80",
+    body:`<p>दिल्ली के करोल बाग में एक छोटी सी जगह — <strong>"माँ का ढाबा"</strong> — जहाँ रोज सुबह 6 बजे से कतार लग जाती है। सेलेब्रिटी से नेता तक, सभी यहाँ आते हैं।</p>
+    <h2>क्या है खास?</h2>
+    <p>मालकिन <strong>सरला देवी</strong> ने पति के जाने के बाद यह ढाबा खोला। 20 साल से वह खुद खाना बनाती हैं। मसाला चाय और आलू पराठा ऐसे कि एक बार खाने के बाद बार-बार आते हैं।</p>
+    <h2>सोशल मीडिया पर वायरल</h2>
+    <p>एक फूड ब्लॉगर के वीडियो के बाद उनकी कहानी दुनिया भर में फैली। बड़ी रेस्तराँ श्रृंखला ने प्रस्ताव दिया — पर उन्होंने मना किया। "मेरे ग्राहक मुझे यहाँ चाहते हैं।"</p>`
+  },
+  {
+    badge:"Bollywood", title:"SRK's New Film First Look Drops — Fans Are Going Crazy!",
+    author:"Entertainment Desk", date:"11 March 2026", views:"55K views",
+    img:"https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=900&q=80",
+    body:`<p>The first look poster for Shah Rukh Khan's upcoming film <strong>"Azaadi"</strong> has just dropped — and the internet is in full meltdown mode. SRK appears in a fierce warrior look that has every fan counting down the days.</p>
+    <h2>What's the Film About?</h2>
+    <p>The film tells the story of an unsung hero of India's independence — a man whose name never made it into history books. SRK is joined by <strong>Deepika Padukone</strong> and debutant Kabir Khanna. Shoot is underway in Rajasthan.</p>
+    <h2>Release Date</h2>
+    <p>Set for <strong>15 August 2026</strong> — Independence Day — across 75+ countries simultaneously. That would be a new record for any Indian film ever.</p>`
+  },
+  {
+    badge:"Gossip", title:"इस अभिनेत्री ने किया खुलासा — 'बॉलीवुड में जीवित रहना बहुत मुश्किल है'",
+    author:"मनोरंजन डेस्क", date:"11 मार्च 2026", views:"४१ हजार व्यूज़",
+    img:"https://images.unsplash.com/photo-1485846234645-a62644f84728?w=900&q=80",
+    body:`<p>एक लोकप्रिय अभिनेत्री ने पॉडकास्ट में बॉलीवुड की अंदरूनी संस्कृति पर खुलकर बात की। उन्होंने कहा कि यहाँ प्रतिभा से ज्यादा "कनेक्शन" मायने रखते हैं।</p>
+    <h2>उन्होंने क्या कहा?</h2>
+    <p>"एक महिला कलाकार को हमेशा बार-बार साबित करना पड़ता है। पुरुष कलाकारों के साथ यह उतना नहीं होता।" यह बयान सोशल मीडिया पर खूब वायरल हो रहा है।</p>
+    <h2>उद्योग की प्रतिक्रिया</h2>
+    <p>कुछ वरिष्ठ कलाकारों ने समर्थन किया, कुछ ने असहमति जताई। यह बहस अब बॉलीवुड में एक गर्म विषय बन गई है।</p>`
+  },
+  {
+    badge:"Music", title:"Punjabi Teen's Phone-Recorded Song Hits #1 Worldwide in 24 Hours",
+    author:"Music Desk", date:"11 March 2026", views:"33K views",
+    img:"https://images.unsplash.com/photo-1574267432553-4b4628081c31?w=900&q=80",
+    body:`<p>A 19-year-old from Ludhiana, <strong>Gurpreet Singh</strong>, recorded a Punjabi track on his phone — and within 24 hours, it hit #1 on Spotify Worldwide. A music industry earthquake.</p>
+    <h2>What's the Song Like?</h2>
+    <p>Called <strong>"Pind Wali Hawa"</strong>, the song has a simple melody and lyrics that go straight to the heart. No label, no producer, no studio. Just a phone and a cheap mic. A local Instagram page shared it — and then it exploded globally.</p>
+    <h2>Labels Are Lining Up</h2>
+    <p>T-Series, Sony Music, and three international labels are all racing to sign him. Gurpreet's response? "I'll ask my family first."</p>`
+  }
+];
+
+function openArticle(idx) {
+  const a = articles[idx];
+  document.getElementById('artBadge').textContent = a.badge;
+  document.getElementById('artTitle').textContent = a.title;
+  document.getElementById('artAuthor').textContent = '✍ ' + a.author;
+  document.getElementById('artDate').textContent = '📅 ' + a.date;
+  document.getElementById('artViews').textContent = '👁 ' + a.views;
+  document.getElementById('artImg').src = a.img;
+  document.getElementById('artBody').innerHTML = a.body;
+  const overlay = document.getElementById('articleOverlay');
+  overlay.classList.add('open');
+  overlay.scrollTop = 0;
+  document.body.style.overflow = 'hidden';
+  loadComments();
+}
+
+function closeArticle() {
+  document.getElementById('articleOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// Ad countdown system
+const adData = [
+  { title:"Amazon Great Sale!", subtitle:"Up to 80% OFF — Today Only!", img:"https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=900&q=80" },
+  { title:"Flipkart Big Billion!", subtitle:"Smartphones at ₹999 — Limited Stock!", img:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=900&q=80" },
+  { title:"Zomato Gold Offer!", subtitle:"Free delivery + 40% OFF on orders!", img:"https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=900&q=80" },
+];
+let adTimer = null;
+let adSeconds = 5;
+
+// TOP 10 LISTS DATA
+const top10Data = {
+  richest: {
+    title: "Top 10 Richest Indians of 2026",
+    emoji: "💰", color: "#FFD700",
+    items: [
+      { rank:1, name:"Mukesh Ambani", detail:"Reliance Industries", value:"$120 Billion" },
+      { rank:2, name:"Gautam Adani", detail:"Adani Group", value:"$85 Billion" },
+      { rank:3, name:"Shiv Nadar", detail:"HCL Technologies", value:"$36 Billion" },
+      { rank:4, name:"Cyrus Poonawalla", detail:"Serum Institute", value:"$21 Billion" },
+      { rank:5, name:"Kumar Birla", detail:"Aditya Birla Group", value:"$19 Billion" },
+      { rank:6, name:"Lakshmi Mittal", detail:"ArcelorMittal", value:"$17 Billion" },
+      { rank:7, name:"Radhakishan Damani", detail:"DMart", value:"$16 Billion" },
+      { rank:8, name:"Uday Kotak", detail:"Kotak Mahindra Bank", value:"$14 Billion" },
+      { rank:9, name:"Bajaj Family", detail:"Bajaj Group", value:"$12 Billion" },
+      { rank:10, name:"Azim Premji", detail:"Wipro", value:"$11 Billion" },
+    ]
+  },
+  cars: {
+    title: "Top 10 Fastest Cars in the World (2026)",
+    emoji: "🚗", color: "#ff3d3d",
+    items: [
+      { rank:1, name:"Koenigsegg Jesko Absolut", detail:"Top Speed", value:"531 km/h" },
+      { rank:2, name:"Hennessey Venom F5", detail:"Top Speed", value:"484 km/h" },
+      { rank:3, name:"Bugatti Chiron Super Sport", detail:"Top Speed", value:"490 km/h" },
+      { rank:4, name:"SSC Tuatara", detail:"Top Speed", value:"455 km/h" },
+      { rank:5, name:"Bugatti Veyron Super Sport", detail:"Top Speed", value:"431 km/h" },
+      { rank:6, name:"Rimac Nevera", detail:"0-100 in 1.97s", value:"412 km/h" },
+      { rank:7, name:"Pagani Huayra BC", detail:"Top Speed", value:"383 km/h" },
+      { rank:8, name:"McLaren Speedtail", detail:"Top Speed", value:"403 km/h" },
+      { rank:9, name:"Ferrari SF90 Stradale", detail:"Top Speed", value:"340 km/h" },
+      { rank:10, name:"Lamborghini Aventador SVJ", detail:"Top Speed", value:"350 km/h" },
+    ]
+  },
+  cricketers: {
+    title: "Top 10 Greatest Indian Cricketers of All Time",
+    emoji: "🏏", color: "#00c853",
+    items: [
+      { rank:1, name:"Sachin Tendulkar", detail:"100 International Centuries", value:"Master Blaster" },
+      { rank:2, name:"MS Dhoni", detail:"2 World Cups as Captain", value:"Captain Cool" },
+      { rank:3, name:"Virat Kohli", detail:"50+ Test Centuries", value:"Run Machine" },
+      { rank:4, name:"Kapil Dev", detail:"1983 World Cup Hero", value:"Haryana Hurricane" },
+      { rank:5, name:"Rohit Sharma", detail:"5 ODI Double Centuries", value:"Hitman" },
+      { rank:6, name:"Sunil Gavaskar", detail:"First to 10,000 Test Runs", value:"Little Master" },
+      { rank:7, name:"Rahul Dravid", detail:"13,288 Test Runs", value:"The Wall" },
+      { rank:8, name:"Anil Kumble", detail:"619 Test Wickets", value:"Jumbo" },
+      { rank:9, name:"VVS Laxman", detail:"281 vs Australia", value:"Very Very Special" },
+      { rank:10, name:"Jasprit Bumrah", detail:"Best Test Bowler 2024", value:"Boom Boom" },
+    ]
+  },
+  movies: {
+    title: "Top 10 Highest Grossing Bollywood Movies Ever",
+    emoji: "🎬", color: "#9c27b0",
+    items: [
+      { rank:1, name:"Dangal", detail:"2016 · Aamir Khan", value:"₹2,024 Cr" },
+      { rank:2, name:"Baahubali 2", detail:"2017 · S.S. Rajamouli", value:"₹1,810 Cr" },
+      { rank:3, name:"KGF Chapter 2", detail:"2022 · Prashanth Neel", value:"₹1,200 Cr" },
+      { rank:4, name:"RRR", detail:"2022 · S.S. Rajamouli", value:"₹1,100 Cr" },
+      { rank:5, name:"Jawan", detail:"2023 · Shah Rukh Khan", value:"₹1,148 Cr" },
+      { rank:6, name:"Pathaan", detail:"2023 · Shah Rukh Khan", value:"₹1,050 Cr" },
+      { rank:7, name:"Animal", detail:"2023 · Ranbir Kapoor", value:"₹917 Cr" },
+      { rank:8, name:"2.0", detail:"2018 · Rajinikanth", value:"₹800 Cr" },
+      { rank:9, name:"Tiger Zinda Hai", detail:"2017 · Salman Khan", value:"₹565 Cr" },
+      { rank:10, name:"War", detail:"2019 · Hrithik Roshan", value:"₹475 Cr" },
+    ]
+  },
+  cities: {
+    title: "Top 10 Most Populated Cities in India (2026)",
+    emoji: "🏙️", color: "#2196f3",
+    items: [
+      { rank:1, name:"Mumbai", detail:"Maharashtra", value:"2.07 Crore" },
+      { rank:2, name:"Delhi", detail:"National Capital", value:"1.90 Crore" },
+      { rank:3, name:"Bengaluru", detail:"Karnataka", value:"1.40 Crore" },
+      { rank:4, name:"Hyderabad", detail:"Telangana", value:"1.00 Crore" },
+      { rank:5, name:"Ahmedabad", detail:"Gujarat", value:"88 Lakh" },
+      { rank:6, name:"Chennai", detail:"Tamil Nadu", value:"87 Lakh" },
+      { rank:7, name:"Kolkata", detail:"West Bengal", value:"85 Lakh" },
+      { rank:8, name:"Surat", detail:"Gujarat", value:"79 Lakh" },
+      { rank:9, name:"Pune", detail:"Maharashtra", value:"73 Lakh" },
+      { rank:10, name:"Jaipur", detail:"Rajasthan", value:"68 Lakh" },
+    ]
+  }
+};
+
+function showTop10(type) {
+  const data = top10Data[type];
+  Object.keys(top10Data).forEach(k => {
+    const tab = document.getElementById('tab-' + k);
+    if (!tab) return;
+    if (k === type) {
+      tab.style.background = 'var(--accent)'; tab.style.color = '#fff'; tab.style.border = 'none';
+    } else {
+      tab.style.background = 'var(--surface2)'; tab.style.color = '#aaa'; tab.style.border = '1px solid var(--border)';
+    }
+  });
+  const medalColors = ['#FFD700','#C0C0C0','#CD7F32'];
+  document.getElementById('top10Content').innerHTML = `
+    <div style="padding:1.2rem 1.5rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:.8rem;">
+      <span style="font-size:1.5rem;">${data.emoji}</span>
+      <h3 style="font-size:1rem;font-weight:700;color:#fff;">${data.title}</h3>
+    </div>
+    ${data.items.map((item, i) => `
+      <div style="display:flex;align-items:center;gap:1rem;padding:.85rem 1.5rem;border-bottom:1px solid var(--border);transition:background .2s;" onmouseover="this.style.background='var(--surface2)'" onmouseout="this.style.background=''">
+        <div style="width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:1rem;font-weight:700;flex-shrink:0;background:${i < 3 ? medalColors[i] : 'var(--surface2)'};color:${i < 3 ? '#000' : '#fff'};">${item.rank}</div>
+        <div style="flex:1;min-width:0;">
+          <div style="font-size:.92rem;font-weight:700;color:#fff;">${item.name}</div>
+          <div style="font-size:.74rem;color:#888;margin-top:2px;">${item.detail}</div>
+        </div>
+        <div style="font-size:.82rem;font-weight:700;color:${data.color};flex-shrink:0;text-align:right;">${item.value}</div>
+      </div>
+    `).join('')}
+  `;
+}
+showTop10('richest');
+
+// Live Visitor Counter
+let baseVisitors = 1200 + Math.floor(Math.random() * 300);
+function updateVisitors() {
+  baseVisitors += Math.floor(Math.random() * 7) - 3;
+  if (baseVisitors < 900) baseVisitors = 900;
+  if (baseVisitors > 2500) baseVisitors = 2500;
+  const el = document.getElementById('visitorCount');
+  if (el) el.textContent = baseVisitors.toLocaleString('en-IN');
+}
+updateVisitors();
+setInterval(updateVisitors, 4000);
+
+// Comments system
+const fakeComments = [
+  { name: "Rahul S.", time: "2 min ago", text: "Great news! Thank you TrendingHub 🙏", likes: 12 },
+  { name: "Priya M.", time: "5 min ago", text: "This is truly shocking! Sharing right now 😮", likes: 8 },
+  { name: "Amit K.", time: "12 min ago", text: "Saw this here first! Best news site in India 🔥", likes: 23 },
+  { name: "Neha G.", time: "18 min ago", text: "This is exactly why I visit TrendingHub daily 👏", likes: 15 },
+  { name: "Vikram T.", time: "25 min ago", text: "100% true. Most people don't know this 😤", likes: 6 },
+];
+
+let currentComments = [];
+
+function loadComments() {
+  const count = 2 + Math.floor(Math.random() * 3);
+  currentComments = fakeComments.slice(0, count).map(c => ({...c}));
+  renderComments();
+}
+
+function renderComments() {
+  const list = document.getElementById('commentsList');
+  const countEl = document.getElementById('commentCount');
+  if (!list) return;
+  countEl.textContent = currentComments.length;
+  list.innerHTML = currentComments.map((c, i) => `
+    <div style="background:var(--surface2);border-radius:10px;padding:1rem;margin-bottom:.8rem;border:1px solid var(--border);">
+      <div style="display:flex;align-items:center;gap:.6rem;margin-bottom:.5rem;">
+        <div style="width:34px;height:34px;background:var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:700;flex-shrink:0;">${c.name[0]}</div>
+        <div>
+          <div style="font-size:.85rem;font-weight:700;">${c.name}</div>
+          <div style="font-size:.7rem;color:var(--muted);">${c.time}</div>
+        </div>
+      </div>
+      <p style="font-size:.88rem;color:#ccc;margin-bottom:.6rem;">${c.text}</p>
+      <button onclick="likeComment(${i})" style="background:none;border:1px solid var(--border);color:var(--muted);padding:4px 10px;border-radius:20px;font-size:.72rem;cursor:pointer;">👍 ${c.likes}</button>
+    </div>`).join('');
+}
+
+function likeComment(idx) {
+  currentComments[idx].likes++;
+  renderComments();
+}
+
+function submitComment() {
+  const name = document.getElementById('commentName').value.trim();
+  const text = document.getElementById('commentText').value.trim();
+  if (!name || !text) {
+    alert('Please enter your name and comment!');
+    return;
+  }
+  currentComments.unshift({ name, time: 'Just now', text, likes: 0 });
+  document.getElementById('commentName').value = '';
+  document.getElementById('commentText').value = '';
+  renderComments();
+}
+
+
+function revealBoomVideos() {
+  document.getElementById('boomRevealBtn').style.display = 'none';
+  document.getElementById('boomVideosGrid').style.display = 'block';
+}
+
+// Scroll to top
+function scrollToTop() {
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+// Pages system
+const pages = {
+  about: {
+    title: "About Us",
+    content: `<h1 style="font-size:2rem;font-weight:700;margin-bottom:1rem">TrendingHub ke Baare Mein</h1>
+    <p>TrendingHub India ka ek leading digital media platform hai jo har roz aapke liye latest viral news, entertainment, cricket, technology aur inspiring stories laata hai.</p>
+    <h2 style="font-size:1.3rem;font-weight:700;margin:1.5rem 0 .8rem">Hamara Mission</h2>
+    <p>Our mission is to deliver accurate, fast, and engaging content to every corner of India. We believe every Indian deserves quality content in the language they love.</p>
+    <h2 style="font-size:1.3rem;font-weight:700;margin:1.5rem 0 .8rem">Hamari Team</h2>
+    <p>We have a dedicated team of experienced journalists, content writers, and digital media experts working 24/7 to bring you the best content.</p>
+    <h2 style="font-size:1.3rem;font-weight:700;margin:1.5rem 0 .8rem">Contact Us</h2>
+    <p>For any questions or suggestions, contact us at: <strong>contact@trendinghub.in</strong></p>`
+  },
+  contact: {
+    title: "Contact Us",
+    content: `<h1 style="font-size:2rem;font-weight:700;margin-bottom:1rem">Get In Touch With Us</h1>
+    <p>For any questions, suggestions, or complaints, please reach us through the channels below:</p>
+    <h2 style="font-size:1.3rem;font-weight:700;margin:1.5rem 0 .8rem">📧 Email</h2>
+    <p>General queries: <strong>contact@trendinghub.in</strong></p>
+    <p>Editorial: <strong>editor@trendinghub.in</strong></p>
+    <h2 style="font-size:1.3rem;font-weight:700;margin:1.5rem 0 .8rem">📱 Social Media</h2>
+    <p>Instagram: <strong>@TrendingHub</strong></p>
+    <p>Twitter/X: <strong>@TrendingHub</strong></p>
+    <h2 style="font-size:1.3rem;font-weight:700;margin:1.5rem 0 .8rem">⏰ Response Time</h2>
+    <p>We usually respond within 24-48 hours. There may be slight delays on weekends.</p>`
+  },
+  advertise: {
+    title: "Advertise With Us",
+    content: `<h1 style="font-size:2rem;font-weight:700;margin-bottom:1rem">Advertise on TrendingHub</h1>
+    <p>Millions of Indian readers visit TrendingHub daily. Promote your brand on India's fastest-growing digital platform.</p>
+    <h2 style="font-size:1.3rem;font-weight:700;margin:1.5rem 0 .8rem">📊 Our Stats</h2>
+    <p>• Monthly Visitors: 500K+</p>
+    <p>• Daily Page Views: 50,000+</p>
+    <p>• Primary Audience: 18-35 Age Group</p>
+    <p>• Locations: India (Top Cities)</p>
+    <h2 style="font-size:1.3rem;font-weight:700;margin:1.5rem 0 .8rem">💼 Ad Formats</h2>
+    <p>Banner Ads, Native Content, Sponsored Articles, Video Ads</p>
+    <h2 style="font-size:1.3rem;font-weight:700;margin:1.5rem 0 .8rem">📧 Contact</h2>
+    <p>Email: <strong>ads@trendinghub.in</strong></p>`
+  },
+  write: {
+    title: "Write For Us",
+    content: `<h1 style="font-size:2rem;font-weight:700;margin-bottom:1rem">Write With Us</h1>
+    <p>Are you a passionate writer? Share your stories on TrendingHub and reach millions of readers!</p>
+    <h2 style="font-size:1.3rem;font-weight:700;margin:1.5rem 0 .8rem">✅ What We Are Looking For</h2>
+    <p>• Original and unique content</p>
+    <p>• Minimum 500 words</p>
+    <p>• In Hindi or English</p>
+    <p>• Factually accurate information</p>
+    <h2 style="font-size:1.3rem;font-weight:700;margin:1.5rem 0 .8rem">📧 Submit Your Article</h2>
+    <p>Submit your article to: <strong>write@trendinghub.in</strong></p>
+    <p>Subject line: "Guest Post — [Article Title]"</p>`
+  },
+  privacy: {
+    title: "Privacy Policy",
+    content: `<h1 style="font-size:2rem;font-weight:700;margin-bottom:1rem">Privacy Policy</h1>
+    <p><em>Last updated: March 11, 2026</em></p>
+    <p>TrendingHub takes your privacy seriously. This Privacy Policy explains how we collect, use, and protect your information.</p>
+    <h2 style="font-size:1.3rem;font-weight:700;margin:1.5rem 0 .8rem">1. Information We Collect</h2>
+    <p>We automatically collect: IP address, browser type, pages visited, and time spent on site. This data is collected through Google Analytics and Google AdSense.</p>
+    <h2 style="font-size:1.3rem;font-weight:700;margin:1.5rem 0 .8rem">2. Cookies</h2>
+    <p>Our website uses cookies for a better user experience. Google AdSense also uses cookies to show personalized ads. You can disable cookies in your browser settings.</p>
+    <h2 style="font-size:1.3rem;font-weight:700;margin:1.5rem 0 .8rem">3. Google AdSense</h2>
+    <p>We use Google AdSense to display ads. Google uses data according to its own privacy policy. Aur jankari ke liye: <strong>policies.google.com/privacy</strong></p>
+    <h2 style="font-size:1.3rem;font-weight:700;margin:1.5rem 0 .8rem">4. Third Party Links</h2>
+    <p>Our website may contain third-party links. We are not responsible for the privacy policies of those websites.</p>
+    <h2 style="font-size:1.3rem;font-weight:700;margin:1.5rem 0 .8rem">5. Contact</h2>
+    <p>Privacy se related koi bhi sawal ke liye: <strong>privacy@trendinghub.in</strong></p>`
+  },
+  terms: {
+    title: "Terms of Service",
+    content: `<h1 style="font-size:2rem;font-weight:700;margin-bottom:1rem">Terms of Service</h1>
+    <p><em>Last updated: March 11, 2026</em></p>
+    <p>By using TrendingHub, you agree to the following terms and conditions.</p>
+    <h2 style="font-size:1.3rem;font-weight:700;margin:1.5rem 0 .8rem">1. Website Ka Use</h2>
+    <p>This website is for personal, non-commercial use only. Reproducing any content without permission is prohibited.</p>
+    <h2 style="font-size:1.3rem;font-weight:700;margin:1.5rem 0 .8rem">2. Content</h2>
+    <p>All content on our website is for informational purposes. We do not guarantee the accuracy of all content.</p>
+    <h2 style="font-size:1.3rem;font-weight:700;margin:1.5rem 0 .8rem">3. Intellectual Property</h2>
+    <p>TrendingHub ka saara content — text, images, logos — hamaari intellectual property hai. Unauthorized use prohibited hai.</p>
+    <h2 style="font-size:1.3rem;font-weight:700;margin:1.5rem 0 .8rem">4. Limitation of Liability</h2>
+    <p>TrendingHub is not liable for any direct or indirect loss arising from the use of this website.</p>
+    <h2 style="font-size:1.3rem;font-weight:700;margin:1.5rem 0 .8rem">5. Changes</h2>
+    <p>We may update these terms at any time. Please check back regularly.</p>`
+  },
+  cookie: {
+    title: "Cookie Policy",
+    content: `<h1 style="font-size:2rem;font-weight:700;margin-bottom:1rem">Cookie Policy</h1>
+    <p><em>Last updated: March 11, 2026</em></p>
+    <p>Ye page explain karta hai ki TrendingHub cookies kaise use karta hai.</p>
+    <h2 style="font-size:1.3rem;font-weight:700;margin:1.5rem 0 .8rem">What Are Cookies?</h2>
+    <p>Cookies are small text files stored in your browser when you visit a website.</p>
+    <h2 style="font-size:1.3rem;font-weight:700;margin:1.5rem 0 .8rem">Cookies We Use</h2>
+    <p><strong>Essential Cookies:</strong> Required for basic website functionality.</p>
+    <p><strong>Analytics Cookies:</strong> Google Analytics — to understand visitor behavior.</p>
+    <p><strong>Advertising Cookies:</strong> Google AdSense — to show relevant advertisements.</p>
+    <h2 style="font-size:1.3rem;font-weight:700;margin:1.5rem 0 .8rem">How to Disable Cookies</h2>
+    <p>You can disable cookies in your browser settings. However, this may affect some website functionality.</p>
+    <h2 style="font-size:1.3rem;font-weight:700;margin:1.5rem 0 .8rem">Contact</h2>
+    <p>Any questions? Email karein: <strong>privacy@trendinghub.in</strong></p>`
+  },
+  disclaimer: {
+    title: "Disclaimer",
+    content: `<h1 style="font-size:2rem;font-weight:700;margin-bottom:1rem">Disclaimer</h1>
+    <p><em>Last updated: March 11, 2026</em></p>
+    <h2 style="font-size:1.3rem;font-weight:700;margin:1.5rem 0 .8rem">General Information</h2>
+    <p>All information on TrendingHub is for general informational purposes only. It does not constitute professional advice.</p>
+    <h2 style="font-size:1.3rem;font-weight:700;margin:1.5rem 0 .8rem">Accuracy</h2>
+    <p>We strive to keep content accurate but are not fully responsible for any errors. News and information may change over time.</p>
+    <h2 style="font-size:1.3rem;font-weight:700;margin:1.5rem 0 .8rem">External Links</h2>
+    <p>Our website may contain external links. We are not responsible for the content of those websites.</p>
+    <h2 style="font-size:1.3rem;font-weight:700;margin:1.5rem 0 .8rem">Affiliate Disclaimer</h2>
+    <p>Some links may be affiliate links through which we may earn a commission — at no extra cost to you.</p>
+    <h2 style="font-size:1.3rem;font-weight:700;margin:1.5rem 0 .8rem">Contact</h2>
+    <p>Any questions? <strong>legal@trendinghub.in</strong></p>`
+  }
+};
+
+function openPage(type) {
+  const page = pages[type];
+  document.getElementById('pageContent').innerHTML = `
+    <div style="color:#ccc;font-size:1rem;line-height:1.85">${page.content}</div>`;
+  const overlay = document.getElementById('pageOverlay');
+  overlay.classList.add('open');
+  overlay.scrollTop = 0;
+  document.body.style.overflow = 'hidden';
+}
+
+function closePage() {
+  document.getElementById('pageOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+
+const boomVideos = [
+  { cat:"🔥 Viral",      title:"Boom 1", full:"Boom 1", meta:"👁 2.4M views · 3 days ago" },
+  { cat:"🏏 Cricket",    title:"Boom 2", full:"Boom 2", meta:"👁 1.8M views · 2 days ago" },
+  { cat:"🎵 Music",      title:"Boom 3", full:"Boom 3", meta:"👁 3.1M views · 1 day ago" },
+  { cat:"💡 Motivation", title:"Boom 4", full:"Boom 4", meta:"👁 4.5M views · 5 days ago" },
+  { cat:"🎬 Bollywood",  title:"Boom 5", full:"Boom 5", meta:"👁 900K views · 4 days ago" },
+  { cat:"🍽️ Food",       title:"Boom 6", full:"Boom 6", meta:"👁 1.2M views · 6 days ago" }
+];
+
+function openBoom() {
+  document.getElementById('boomOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeBoom() {
+  document.getElementById('boomOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function openBoomPlayer(idx) {
+  const v = boomVideos[idx];
+  document.getElementById('boomPlayerCat').textContent = v.cat;
+  document.getElementById('boomPlayerTitle').textContent = v.title;
+  document.getElementById('boomPlayerFullTitle').textContent = v.full;
+  document.getElementById('boomPlayerMeta').textContent = v.meta;
+
+  // Pick random ad
+  const ad = adData[Math.floor(Math.random() * adData.length)];
+  document.getElementById('adTitle').textContent = ad.title;
+  document.getElementById('adSubtitle').textContent = ad.subtitle;
+  document.getElementById('adImage').src = ad.img;
+
+  // Show ad screen, hide video screen
+  document.getElementById('adScreen').style.display = 'flex';
+  document.getElementById('videoScreen').style.display = 'none';
+  document.getElementById('adProgressBar').style.width = '0%';
+
+  // Reset skip button
+  adSeconds = 5;
+  const skipBtn = document.getElementById('skipBtn');
+  const skipCD = document.getElementById('skipCountdown');
+  skipBtn.style.cursor = 'not-allowed';
+  skipBtn.style.color = '#aaa';
+  skipCD.textContent = adSeconds;
+
+  // Open modal
+  document.getElementById('boomPlayerModal').classList.add('open');
+
+  // Start countdown
+  if (adTimer) clearInterval(adTimer);
+  const totalDuration = 5000;
+  const startTime = Date.now();
+
+  adTimer = setInterval(() => {
+    const elapsed = Date.now() - startTime;
+    const progress = Math.min((elapsed / totalDuration) * 100, 100);
+    document.getElementById('adProgressBar').style.width = progress + '%';
+
+    const remaining = Math.ceil((totalDuration - elapsed) / 1000);
+    if (remaining !== adSeconds) {
+      adSeconds = remaining;
+      if (adSeconds <= 0) {
+        skipCD.textContent = '✓';
+        skipBtn.style.cursor = 'pointer';
+        skipBtn.style.color = '#fff';
+        skipBtn.style.background = 'rgba(255,61,61,.8)';
+        skipBtn.style.borderColor = '#ff3d3d';
+        clearInterval(adTimer);
+      } else {
+        skipCD.textContent = adSeconds;
+      }
+    }
+
+    if (elapsed >= totalDuration) {
+      clearInterval(adTimer);
+      skipAd();
+    }
+  }, 100);
+}
+
+function skipAd() {
+  if (adSeconds > 0 && document.getElementById('skipCountdown').textContent !== '✓') return;
+  clearInterval(adTimer);
+  // Hide ad, show video
+  document.getElementById('adScreen').style.display = 'none';
+  document.getElementById('videoScreen').style.display = 'flex';
+}
+
+function closeBoomPlayer() {
+  document.getElementById('boomPlayerModal').classList.remove('open');
+  clearInterval(adTimer);
+  adSeconds = 5;
+}
+function handlePlayerClick(e) {
+  if (e.target === document.getElementById('boomPlayerModal')) closeBoomPlayer();
+}
+
+// Search functionality
+function openSearch() {
+  document.getElementById('searchModal').classList.add('open');
+  setTimeout(() => document.getElementById('searchInput').focus(), 100);
+}
+function closeSearch() {
+  document.getElementById('searchModal').classList.remove('open');
+  document.getElementById('searchInput').value = '';
+  document.getElementById('searchResults').innerHTML = '<div class="search-no-result" style="color:#555">Start typing...</div>';
+}
+function handleModalClick(e) {
+  if (e.target === document.getElementById('searchModal')) closeSearch();
+}
+function doSearch(query) {
+  const resultsDiv = document.getElementById('searchResults');
+  if (!query.trim()) {
+    resultsDiv.innerHTML = '<div class="search-no-result" style="color:#555">Start typing...</div>';
+    return;
+  }
+  const q = query.toLowerCase().trim();
+
+  // Special: Boom Video trigger
+  if (q.includes('boom') || q.includes('video') || q.includes('boom video')) {
+    resultsDiv.innerHTML = `
+      <div class="search-result-item" onclick="closeSearch(); openBoom()" style="background:linear-gradient(135deg,#1a0000,#0f0f0f); border:1px solid var(--accent); border-radius:10px; margin:.5rem">
+        <span class="s-badge" style="background:#ff3d3d; font-size:.75rem; padding:5px 12px">🔥 BOOM VIDEO</span>
+        <div>
+          <h4 style="color:#fff; font-size:1rem">Boom Video — India Ka #1 Viral Video Platform</h4>
+          <p style="font-size:.72rem; color:#888; margin-top:3px">6 viral videos — click any to watch now!</p>
+        </div>
+      </div>`;
+    return;
+  }
+
+  const matches = articles.filter((a) => {
+    return a.title.toLowerCase().includes(q) || a.badge.toLowerCase().includes(q) || a.body.toLowerCase().includes(q);
+  });
+  if (matches.length === 0) {
+    resultsDiv.innerHTML = '<div class="search-no-result">😕 No results found for "<strong>' + query + '</strong>" ke liye</div>';
+    return;
+  }
+  resultsDiv.innerHTML = matches.map(a => {
+    const idx = articles.indexOf(a);
+    return `<div class="search-result-item" onclick="closeSearch(); openArticle(${idx})">
+      <span class="s-badge">${a.badge}</span>
+      <h4>${a.title}</h4>
+    </div>`;
+  }).join('');
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSearch(); });
+
+function tick() {
+  const now = new Date();
+  document.title = `TrendingHub — ${now.toLocaleTimeString('hi-IN')}`;
+}
+tick(); setInterval(tick, 1000);
+</script>
+</body>
+</html>
